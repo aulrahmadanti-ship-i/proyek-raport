@@ -1,0 +1,107 @@
+<div class="max-w-2xl mx-auto">
+  <h1 class="text-3xl font-bold text-gray-800 mb-6">Edit User</h1>
+
+  <!-- Error Messages -->
+  <% if (errors && errors.length > 0) { %>
+    <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+      <h3 class="text-red-800 font-semibold mb-2">
+        <i class="fas fa-exclamation-circle mr-2"></i> Ada kesalahan:
+      </h3>
+      <ul class="text-red-700 text-sm">
+        <% errors.forEach(error => { %>
+          <li class="flex items-center gap-2">
+            <i class="fas fa-times-circle"></i> <%= error %>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+  <% } %>
+
+  <!-- Form -->
+  <form method="POST" action="/admin/users/<%= userToEdit.id %>/edit" class="bg-white rounded-lg shadow-md p-8">
+    <div class="space-y-6">
+      <!-- Username (Read Only) -->
+      <div>
+        <label for="username" class="block text-sm font-semibold text-gray-700 mb-2">
+          Username (Tidak dapat diubah)
+        </label>
+        <input type="text" id="username" disabled
+          value="<%= userToEdit.username %>"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-100 text-gray-600">
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+          Email <span class="text-red-600">*</span>
+        </label>
+        <input type="email" id="email" name="email" required
+          value="<%= formData ? formData.email : userToEdit.email %>"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+
+      <!-- Nama Lengkap -->
+      <div>
+        <label for="nama_lengkap" class="block text-sm font-semibold text-gray-700 mb-2">
+          Nama Lengkap <span class="text-red-600">*</span>
+        </label>
+        <input type="text" id="nama_lengkap" name="nama_lengkap" required
+          value="<%= formData ? formData.nama_lengkap : userToEdit.nama_lengkap %>"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+
+      <!-- Role (Read Only) -->
+      <div>
+        <label for="role_id" class="block text-sm font-semibold text-gray-700 mb-2">
+          Role (Tidak dapat diubah)
+        </label>
+        <input type="text" id="role_id" disabled
+          value="<%= userToEdit.nama_role %>"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-100 text-gray-600">
+      </div>
+
+      <!-- Status -->
+      <div>
+        <label for="is_active" class="block text-sm font-semibold text-gray-700 mb-2">
+          Status
+        </label>
+        <label class="flex items-center gap-3 cursor-pointer">
+          <input type="checkbox" name="is_active" id="is_active" 
+            <%= userToEdit.is_active ? 'checked' : '' %>
+            class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500">
+          <span class="text-gray-700">Aktif</span>
+        </label>
+        <p class="text-xs text-gray-500 mt-2">User yang tidak aktif tidak bisa login</p>
+      </div>
+
+      <!-- Account Info -->
+      <div class="bg-gray-50 rounded-lg p-4 mt-6">
+        <h3 class="font-semibold text-gray-700 mb-3">Informasi Akun</h3>
+        <div class="grid grid-cols-2 gap-4 text-sm">
+          <div>
+            <p class="text-gray-500">Tanggal Dibuat</p>
+            <p class="font-semibold text-gray-800">
+              <%= new Date(userToEdit.created_at).toLocaleDateString('id-ID') %>
+            </p>
+          </div>
+          <div>
+            <p class="text-gray-500">Terakhir Login</p>
+            <p class="font-semibold text-gray-800">
+              <%= userToEdit.last_login ? new Date(userToEdit.last_login).toLocaleDateString('id-ID') : '-' %>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="mt-8 flex gap-4">
+      <button type="submit" class="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-semibold">
+        <i class="fas fa-save mr-2"></i> Simpan Perubahan
+      </button>
+      <a href="/admin/users" class="flex-1 px-6 py-3 bg-gray-400 text-white rounded-lg hover:bg-gray-500 transition font-semibold text-center">
+        <i class="fas fa-times mr-2"></i> Batal
+      </a>
+    </div>
+  </form>
+</div>

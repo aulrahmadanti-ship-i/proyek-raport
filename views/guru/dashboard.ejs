@@ -1,0 +1,113 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+  <!-- Stats Cards -->
+  <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-blue-500">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-gray-500 text-sm font-semibold">Kelas Diampu</p>
+        <p class="text-3xl font-bold text-gray-800 mt-2"><%= totalClasses %></p>
+      </div>
+      <div class="bg-blue-100 p-4 rounded-lg">
+        <i class="fas fa-building text-2xl text-blue-600"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-green-500">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-gray-500 text-sm font-semibold">Mata Pelajaran</p>
+        <p class="text-3xl font-bold text-gray-800 mt-2"><%= totalSubjects %></p>
+      </div>
+      <div class="bg-green-100 p-4 rounded-lg">
+        <i class="fas fa-book text-2xl text-green-600"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-purple-500">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-gray-500 text-sm font-semibold">Nilai Diinput</p>
+        <p class="text-3xl font-bold text-gray-800 mt-2">0</p>
+      </div>
+      <div class="bg-purple-100 p-4 rounded-lg">
+        <i class="fas fa-list text-2xl text-purple-600"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+      <i class="fas fa-bolt text-orange-500 mr-2"></i> Quick Actions
+    </h3>
+    <div class="space-y-2">
+      <a href="/guru/nilai" class="block px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+        <i class="fas fa-edit mr-2"></i> Input Nilai
+      </a>
+      <a href="/guru/absensi" class="block px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+        <i class="fas fa-clipboard-check mr-2"></i> Input Kehadiran
+      </a>
+      <a href="/guru/kelas" class="block px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">
+        <i class="fas fa-users mr-2"></i> Lihat Kelas
+      </a>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+      <i class="fas fa-info-circle text-blue-500 mr-2"></i> Kelas Diampu
+    </h3>
+    <div class="space-y-2">
+      <% if (kelas && kelas.length > 0) { %>
+        <% kelas.forEach(k => { %>
+          <div class="px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg">
+            <strong><%= k.nama_kelas %></strong>
+            <p class="text-xs text-gray-500">Tingkat <%= k.tingkat %></p>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <p class="text-gray-500 text-center py-4">Belum ada kelas yang diampu</p>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<!-- Subjects Table -->
+<div class="bg-white rounded-lg shadow-md p-6">
+  <h3 class="text-xl font-semibold text-gray-800 mb-4">
+    <i class="fas fa-book text-blue-500 mr-2"></i> Mata Pelajaran yang Diampu
+  </h3>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-gray-100 border-b">
+        <tr>
+          <th class="px-4 py-3 text-left">Mata Pelajaran</th>
+          <th class="px-4 py-3 text-left">Kelas</th>
+          <th class="px-4 py-3 text-center">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (subjects && subjects.length > 0) { %>
+          <% subjects.forEach(subject => { %>
+            <tr class="border-b hover:bg-gray-50">
+              <td class="px-4 py-3"><%= subject.nama_mapel %></td>
+              <td class="px-4 py-3"><%= subject.nama_kelas %></td>
+              <td class="px-4 py-3 text-center">
+                <a href="/guru/nilai" class="text-blue-600 hover:text-blue-800">Input Nilai</a>
+              </td>
+            </tr>
+          <% }); %>
+        <% } else { %>
+          <tr>
+            <td colspan="3" class="px-4 py-6 text-center text-gray-500">
+              Belum ada mata pelajaran yang diampu
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

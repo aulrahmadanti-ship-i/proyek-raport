@@ -1,0 +1,59 @@
+<div class="mb-6 flex justify-between items-center">
+  <h1 class="text-3xl font-bold text-gray-800">Manajemen Tahun Ajaran</h1>
+  <a href="/admin/tapel/create" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+    <i class="fas fa-plus mr-2"></i> Buat Tahun Ajaran
+  </a>
+</div>
+
+<!-- Tapels Table -->
+<div class="bg-white rounded-lg shadow-md overflow-hidden">
+  <table class="w-full">
+    <thead class="bg-gray-100 border-b">
+      <tr>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Tahun Ajaran</th>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Semester</th>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Periode</th>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">KKM Default</th>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Status</th>
+        <th class="px-6 py-3 text-center text-sm font-semibold text-gray-700">Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (tapels && tapels.length > 0) { %>
+        <% tapels.forEach(tapel => { %>
+          <tr class="border-b hover:bg-gray-50 transition">
+            <td class="px-6 py-4 font-semibold text-gray-800"><%= tapel.tahun_ajaran %></td>
+            <td class="px-6 py-4 text-sm">Semester <%= tapel.semester %></td>
+            <td class="px-6 py-4 text-sm text-gray-600">
+              <%= new Date(tapel.tanggal_mulai).toLocaleDateString('id-ID') %> - 
+              <%= new Date(tapel.tanggal_selesai).toLocaleDateString('id-ID') %>
+            </td>
+            <td class="px-6 py-4 text-sm font-semibold"><%= tapel.kkm_default %></td>
+            <td class="px-6 py-4 text-sm">
+              <span class="px-3 py-1 rounded-full text-white text-xs font-semibold
+                <%= tapel.is_active ? 'bg-green-600' : 'bg-gray-600' %>">
+                <%= tapel.is_active ? 'Aktif' : 'Nonaktif' %>
+              </span>
+            </td>
+            <td class="px-6 py-4 text-center text-sm">
+              <a href="/admin/tapel/<%= tapel.id %>/edit" class="text-blue-600 hover:text-blue-800 mr-3" title="Edit">
+                <i class="fas fa-edit"></i>
+              </a>
+              <a href="/admin/tapel/<%= tapel.id %>/delete" class="text-red-600 hover:text-red-800" 
+                onclick="return confirm('Yakin ingin menghapus tahun ajaran ini?')" title="Hapus">
+                <i class="fas fa-trash"></i>
+              </a>
+            </td>
+          </tr>
+        <% }); %>
+      <% } else { %>
+        <tr>
+          <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+            <i class="fas fa-inbox text-3xl mb-2"></i>
+            <p>Tidak ada tahun ajaran</p>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

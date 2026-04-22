@@ -1,0 +1,169 @@
+<%- include('../../layouts/main') %>
+
+<div class="container mx-auto px-4 py-8">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Input Nilai</h1>
+    <p class="text-gray-600 mt-2">
+      <strong><%= kelas.nama_kelas %></strong> - <strong><%= mapel.nama_mapel %></strong>
+    </p>
+  </div>
+
+  <!-- Instructions -->
+  <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+    <p class="text-blue-900">
+      <strong>Petunjuk:</strong> Masukkan nilai untuk setiap komponen. Nilai akhir akan otomatis dihitung.
+    </p>
+  </div>
+
+  <form action="/guru/nilai/<%= kelas.id %>/<%= mapel.id %>/save" method="POST" class="bg-white rounded-lg shadow-md">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-gray-100 border-b">
+            <th class="px-4 py-3 text-left font-semibold">No.</th>
+            <th class="px-4 py-3 text-left font-semibold">Nama Siswa</th>
+            <th class="px-4 py-3 text-center font-semibold">H1</th>
+            <th class="px-4 py-3 text-center font-semibold">H2</th>
+            <th class="px-4 py-3 text-center font-semibold">H3</th>
+            <th class="px-4 py-3 text-center font-semibold">H4</th>
+            <th class="px-4 py-3 text-center font-semibold">H5</th>
+            <th class="px-4 py-3 text-center font-semibold">UTS</th>
+            <th class="px-4 py-3 text-center font-semibold">UAS</th>
+            <th class="px-4 py-3 text-center font-semibold">KI-3</th>
+            <th class="px-4 py-3 text-center font-semibold">Praktik</th>
+            <th class="px-4 py-3 text-center font-semibold">Proyek</th>
+            <th class="px-4 py-3 text-center font-semibold">Portof.</th>
+            <th class="px-4 py-3 text-center font-semibold">KI-4</th>
+            <th class="px-4 py-3 text-center font-semibold">Akhir</th>
+            <th class="px-4 py-3 text-center font-semibold">Predikat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% (students || []).forEach((student, idx) => { %>
+            <tr class="border-b hover:bg-gray-50">
+              <td class="px-4 py-3 text-gray-600"><%= idx + 1 %></td>
+              <td class="px-4 py-3">
+                <input type="hidden" name="siswa_<%= student.siswa_id %>" value="<%= student.siswa_id %>">
+                <%= student.nama_lengkap %>
+              </td>
+              
+              <!-- Nilai Harian -->
+              <% for (let i = 1; i <= 5; i++) { %>
+                <td class="px-2 py-3">
+                  <input type="number" step="0.01" min="0" max="100" 
+                    name="harian<%= i %>_<%= student.siswa_id %>"
+                    value="<%= student[`nilai_harian_${i}`] || '' %>"
+                    class="w-12 px-2 py-1 border rounded text-center text-sm">
+                </td>
+              <% } %>
+
+              <!-- UTS & UAS -->
+              <td class="px-2 py-3">
+                <input type="number" step="0.01" min="0" max="100" 
+                  name="uts_<%= student.siswa_id %>"
+                  value="<%= student.nilai_uts || '' %>"
+                  class="w-12 px-2 py-1 border rounded text-center text-sm">
+              </td>
+              <td class="px-2 py-3">
+                <input type="number" step="0.01" min="0" max="100" 
+                  name="uas_<%= student.siswa_id %>"
+                  value="<%= student.nilai_uas || '' %>"
+                  class="w-12 px-2 py-1 border rounded text-center text-sm">
+              </td>
+
+              <!-- KI-3 (Read-only) -->
+              <td class="px-2 py-3 text-center bg-gray-100 text-sm font-semibold">
+                <%= student.nilai_pengetahuan ? student.nilai_pengetahuan.toFixed(2) : '-' %>
+              </td>
+
+              <!-- KI-4 Components -->
+              <td class="px-2 py-3">
+                <input type="number" step="0.01" min="0" max="100" 
+                  name="praktik_<%= student.siswa_id %>"
+                  value="<%= student.nilai_praktik || '' %>"
+                  class="w-12 px-2 py-1 border rounded text-center text-sm">
+              </td>
+              <td class="px-2 py-3">
+                <input type="number" step="0.01" min="0" max="100" 
+                  name="proyek_<%= student.siswa_id %>"
+                  value="<%= student.nilai_proyek || '' %>"
+                  class="w-12 px-2 py-1 border rounded text-center text-sm">
+              </td>
+              <td class="px-2 py-3">
+                <input type="number" step="0.01" min="0" max="100" 
+                  name="portofolio_<%= student.siswa_id %>"
+                  value="<%= student.nilai_portofolio || '' %>"
+                  class="w-12 px-2 py-1 border rounded text-center text-sm">
+              </td>
+
+              <!-- KI-4 (Read-only) -->
+              <td class="px-2 py-3 text-center bg-gray-100 text-sm font-semibold">
+                <%= student.nilai_keterampilan ? student.nilai_keterampilan.toFixed(2) : '-' %>
+              </td>
+
+              <!-- Nilai Akhir (Read-only) -->
+              <td class="px-2 py-3 text-center bg-blue-100 text-sm font-bold text-blue-900">
+                <%= student.nilai_akhir ? student.nilai_akhir.toFixed(2) : '-' %>
+              </td>
+
+              <!-- Predikat (Read-only) -->
+              <td class="px-2 py-3 text-center bg-green-100 text-sm font-bold text-green-900">
+                <%= student.predikat || '-' %>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="px-4 py-4 border-t flex gap-3">
+      <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg">
+        <i class="fas fa-save mr-2"></i> Simpan Nilai
+      </button>
+      <a href="/guru/dashboard" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">
+        <i class="fas fa-arrow-left mr-2"></i> Kembali
+      </a>
+    </div>
+  </form>
+</div>
+
+<script>
+// Auto-calculate values when input changes
+document.querySelectorAll('input[type="number"]').forEach(input => {
+  input.addEventListener('change', function() {
+    const row = this.closest('tr');
+    calculateRow(row);
+  });
+});
+
+function calculateRow(row) {
+  // Get harian values
+  const harianValues = [];
+  for (let i = 1; i <= 5; i++) {
+    const val = parseFloat(row.querySelector(`input[name*="harian${i}_"]`)?.value || 0);
+    if (val) harianValues.push(val);
+  }
+  const rataHarian = harianValues.length > 0 ? harianValues.reduce((a, b) => a + b) / harianValues.length : 0;
+
+  // Get UTS/UAS
+  const uts = parseFloat(row.querySelector('input[name*="uts_"]')?.value || 0);
+  const uas = parseFloat(row.querySelector('input[name*="uas_"]')?.value || 0);
+
+  // KI-3 calculation: (rata_harian*2 + uts + uas*2) / 5
+  const ki3 = ((rataHarian * 2 + uts + uas * 2) / 5) || 0;
+
+  // KI-4 calculation
+  const praktik = parseFloat(row.querySelector('input[name*="praktik_"]')?.value || 0);
+  const proyek = parseFloat(row.querySelector('input[name*="proyek_"]')?.value || 0);
+  const portofolio = parseFloat(row.querySelector('input[name*="portofolio_"]')?.value || 0);
+  const ki4Values = [praktik, proyek, portofolio].filter(v => v > 0);
+  const ki4 = ki4Values.length > 0 ? ki4Values.reduce((a, b) => a + b) / ki4Values.length : 0;
+
+  // Final grade
+  const nilaiAkhir = (ki3 + ki4) / 2;
+
+  // Update display (these would need the actual cell elements)
+}
+</script>
+
+<%- include('../../layouts/footer') %>

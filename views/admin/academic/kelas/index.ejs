@@ -1,0 +1,79 @@
+<%- include('../../partials/header') %>
+
+<div class="min-h-screen bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900">Manajemen Kelas</h1>
+        <p class="text-gray-600 mt-2">Kelola data kelas dan penugasan wali kelas</p>
+      </div>
+      <a href="/admin/kelas/create" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg flex items-center gap-2">
+        <i class="fas fa-plus"></i> Tambah Kelas
+      </a>
+    </div>
+
+    <!-- Filter -->
+    <div class="bg-white rounded-lg shadow-md p-4 mb-6">
+      <form method="GET" class="flex gap-4">
+        <div class="flex-1">
+          <select name="tapel_id" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+            <option value="">Semua Tahun Ajaran</option>
+            <% (tapels || []).forEach(t => { %>
+              <option value="<%= t.id %>" <%= req.query.tapel_id == t.id ? 'selected' : '' %>>
+                <%= t.tahun_ajaran %> - Semester <%= t.semester %>
+              </option>
+            <% }); %>
+          </select>
+        </div>
+        <button type="submit" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-lg">
+          <i class="fas fa-filter mr-2"></i> Filter
+        </button>
+      </form>
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <% if (kelas && kelas.length > 0) { %>
+        <table class="w-full divide-y divide-gray-200">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-800">Nama Kelas</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-800">Tingkat</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-800">Wali Kelas</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-800">Kurikulum</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-800">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <% kelas.forEach(k => { %>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-4 text-sm text-gray-900"><strong><%= k.nama_kelas %></strong></td>
+                <td class="px-6 py-4 text-sm text-gray-600">Kelas <%= k.tingkat %> <%= k.jurusan ? ' - ' + k.jurusan : '' %></td>
+                <td class="px-6 py-4 text-sm text-gray-600"><%= k.wali_nama ? k.wali_nama : '-' %></td>
+                <td class="px-6 py-4 text-sm text-gray-600"><%= k.kurikulum %></td>
+                <td class="px-6 py-4 text-sm">
+                  <a href="/admin/kelas/<%= k.id %>/edit" class="text-blue-600 hover:text-blue-800 mr-4">
+                    <i class="fas fa-edit"></i> Edit
+                  </a>
+                  <form action="/admin/kelas/<%= k.id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('Yakin hapus kelas ini?')">
+                    <button type="submit" class="text-red-600 hover:text-red-800">
+                      <i class="fas fa-trash"></i> Hapus
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <div class="p-8 text-center text-gray-600">
+          <i class="fas fa-inbox text-4xl mb-4"></i>
+          <p>Tidak ada data kelas</p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include('../../partials/footer') %>

@@ -1,0 +1,54 @@
+<div class="mb-6 flex justify-between items-center">
+  <h1 class="text-3xl font-bold text-gray-800">Mata Pelajaran</h1>
+  <a href="/admin/mapel/create" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+    <i class="fas fa-plus mr-2"></i> Buat Mapel
+  </a>
+</div>
+
+<div class="bg-white rounded-lg shadow-md overflow-hidden">
+  <table class="w-full">
+    <thead class="bg-gray-100 border-b">
+      <tr>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Mata Pelajaran</th>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Kode</th>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Kelompok</th>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Status</th>
+        <th class="px-6 py-3 text-center text-sm font-semibold text-gray-700">Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (mapels && mapels.length > 0) { %>
+        <% mapels.forEach(mapel => { %>
+          <tr class="border-b hover:bg-gray-50 transition">
+            <td class="px-6 py-4 font-semibold text-gray-800"><%= mapel.nama_mapel %></td>
+            <td class="px-6 py-4 text-sm font-mono"><%= mapel.kode_mapel %></td>
+            <td class="px-6 py-4 text-sm">
+              <span class="px-3 py-1 rounded-full
+                <%= mapel.kelompok === 'A' ? 'bg-blue-100 text-blue-800' : mapel.kelompok === 'B' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %> text-xs font-semibold">
+                <%= mapel.kelompok %>
+              </span>
+            </td>
+            <td class="px-6 py-4 text-sm">
+              <span class="px-3 py-1 rounded-full text-white text-xs font-semibold
+                <%= mapel.is_active ? 'bg-green-600' : 'bg-gray-600' %>">
+                <%= mapel.is_active ? 'Aktif' : 'Nonaktif' %>
+              </span>
+            </td>
+            <td class="px-6 py-4 text-center text-sm">
+              <a href="/admin/mapel/<%= mapel.id %>/edit" class="text-blue-600 hover:text-blue-800 mr-3">
+                <i class="fas fa-edit"></i>
+              </a>
+              <a href="/admin/mapel/<%= mapel.id %>/delete" class="text-red-600 hover:text-red-800" onclick="return confirm('Hapus mapel?')">
+                <i class="fas fa-trash"></i>
+              </a>
+            </td>
+          </tr>
+        <% }); %>
+      <% } else { %>
+        <tr>
+          <td colspan="5" class="px-6 py-8 text-center text-gray-500">Tidak ada mapel</td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

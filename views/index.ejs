@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Raport - Revolusi Digital Raport Siswa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- Navigation -->
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center">
+            <span class="text-white font-bold text-lg">E</span>
+          </div>
+          <span class="font-bold text-lg text-gray-900">E-Raport</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#fitur" class="text-gray-600 hover:text-gray-900 text-sm">Fitur</a>
+          <a href="#keuntungan" class="text-gray-600 hover:text-gray-900 text-sm">Keuntungan</a>
+          <a href="#testimoni" class="text-gray-600 hover:text-gray-900 text-sm">Testimoni</a>
+        </div>
+        <a href="/auth/login" class="bg-gray-800 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-gray-700 transition">
+          Login
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-20 pb-32 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-sm font-semibold text-purple-600 mb-4">REVOLUSI DIGITAL PENDIDIKAN</p>
+          <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+            Revolusi Digital <span class="text-purple-600">Raport</span> & Kartu <span class="text-purple-600">Siswa</span>
+          </h1>
+          <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+            Mengintegrasikan seluruh proses pendidikan siswa smp mulai dari penilaian hingga raport digital dengan teknologi terkini.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 mb-12">
+            <a href="/auth/login" class="bg-gray-900 text-white px-8 py-3 rounded-lg font-semibold hover:bg-gray-800 transition text-center">
+              Login Masuk
+            </a>
+            <a href="#" class="border-2 border-gray-900 text-gray-900 px-8 py-3 rounded-lg font-semibold hover:bg-gray-50 transition text-center">
+              Buat Akun
+            </a>
+          </div>
+          <div class="flex items-center space-x-4">
+            <div class="flex -space-x-2">
+              <div class="w-10 h-10 rounded-full bg-purple-400 flex items-center justify-center text-white font-bold text-sm">A</div>
+              <div class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold text-sm">B</div>
+              <div class="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center text-white font-bold text-sm">C</div>
+            </div>
+            <span class="text-sm text-gray-600">Dipercaya oleh <strong>1000+</strong> sekolah di Indonesia</span>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="bg-gradient-to-br from-purple-100 to-purple-50 rounded-3xl p-8 card-shadow">
+            <img src="https://images.unsplash.com/photo-1522202176988-696ce0c50b13?w=500&h=500&fit=crop" alt="Student learning" class="rounded-2xl w-full">
+            <div class="absolute top-8 right-8 bg-white rounded-2xl p-4 card-shadow max-w-xs">
+              <div class="flex items-center space-x-2 mb-2">
+                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                <span class="text-sm font-semibold text-gray-900">Teknologi terdepan</span>
+              </div>
+              <p class="text-xs text-gray-600">Sistem manajemen raport terbaik di kelasnya</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-3 gap-8 mt-20 pt-12 border-t border-gray-200">
+        <div class="text-center">
+          <p class="text-4xl font-bold text-gray-900 mb-2">1000+</p>
+          <p class="text-gray-600">Sekolah aktif</p>
+        </div>
+        <div class="text-center">
+          <p class="text-4xl font-bold text-gray-900 mb-2">50+</p>
+          <p class="text-gray-600">Fitur lengkap</p>
+        </div>
+        <div class="text-center">
+          <p class="text-4xl font-bold text-gray-900 mb-2">100%</p>
+          <p class="text-gray-600">Uptime guarantee</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="fitur" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">Solusi Lengkap dalam Satu Platform</h2>
+        <p class="text-lg text-gray-600">Dari input nilai hingga cetak raport, semua ada di satu tempat</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Feature 1 -->
+        <div class="bg-white p-8 rounded-2xl card-shadow hover:shadow-lg transition">
+          <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Digital Report</h3>
+          <p class="text-gray-600">Input nilai, rekap otomatis, hingga cetak raport digital dalam satu sistem</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="bg-white p-8 rounded-2xl card-shadow hover:shadow-lg transition">
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Excel Sync</h3>
+          <p class="text-gray-600">Export import data dengan mudah, sinkronisasi dengan spreadsheet favorit Anda</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bg-white p-8 rounded-2xl card-shadow hover:shadow-lg transition">
+          <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">CV Builder</h3>
+          <p class="text-gray-600">Siswa bisa membuat CV profesional dengan berbagai template menarik</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="bg-white p-8 rounded-2xl card-shadow hover:shadow-lg transition">
+          <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">QR Verification</h3>
+          <p class="text-gray-600">Verifikasi keaslian raport dengan QR code yang aman dan terpercaya</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial Section -->
+  <section id="testimoni" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="bg-gray-100 rounded-3xl p-12 card-shadow">
+        <svg class="w-12 h-12 text-yellow-400 mx-auto mb-6" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+        </svg>
+        <p class="text-xl text-gray-900 mb-8 leading-relaxed italic">
+          "E-Raport & Career bridge bener mengubah cara kami mengelola data akademik. Proses input nilai jadi cepat, review data jadi efisien, dan siswa pun terbantu dalam membuat CV mereka."
+        </p>
+        <div class="flex items-center justify-center space-x-4">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Dr.Hendrick" alt="Dr. Hendrick Williams" class="w-12 h-12 rounded-full">
+          <div class="text-left">
+            <p class="font-bold text-gray-900">Dr. Hendrick Williams, M.Ed</p>
+            <p class="text-gray-600 text-sm">Kepala SMA Negeri 1 Contoh</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center space-x-2 mb-4">
+            <div class="w-6 h-6 gradient-bg rounded-lg flex items-center justify-center">
+              <span class="text-white font-bold text-sm">E</span>
+            </div>
+            <span class="font-bold text-lg">E-Raport System</span>
+          </div>
+          <p class="text-gray-400 text-sm">Platform manajemen raport digital untuk sekolah modern</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Produk</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-white transition">Fitur Lengkap</a></li>
+            <li><a href="#" class="hover:text-white transition">Harga</a></li>
+            <li><a href="#" class="hover:text-white transition">Keamanan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Perusahaan</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-white transition">Tentang Kami</a></li>
+            <li><a href="#" class="hover:text-white transition">Blog</a></li>
+            <li><a href="#" class="hover:text-white transition">Karir</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Butuh Kami</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-white transition">Kontak</a></li>
+            <li><a href="#" class="hover:text-white transition">Support</a></li>
+            <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8">
+        <p class="text-center text-gray-400 text-sm">&copy; 2024 E-Raport System. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

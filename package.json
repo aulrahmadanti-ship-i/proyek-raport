@@ -1,0 +1,43 @@
+{
+  "name": "e-raport",
+  "version": "1.0.0",
+  "description": "E-Raport Digital - Complete Student Report System",
+  "main": "app.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "nodemon app.js",
+    "start": "node app.js",
+    "build:css": "postcss public/css/input.css -o public/css/output.css",
+    "watch:css": "postcss public/css/input.css -o public/css/output.css --watch"
+  },
+  "keywords": ["e-raport", "education", "report"],
+  "author": "E-Raport Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ejs": "^3.1.8",
+    "mysql2": "^3.6.2",
+    "bcryptjs": "^2.4.3",
+    "express-session": "^1.17.3",
+    "dotenv": "^16.3.1",
+    "body-parser": "^1.20.2",
+    "multer": "^2.1.1",
+    "express-validator": "^7.0.0",
+    "helmet": "^7.0.0",
+    "express-rate-limit": "^7.0.0",
+    "csurf": "^1.11.0",
+    "compression": "^1.7.4",
+    "moment": "^2.29.4",
+    "moment-timezone": "^0.5.45",
+    "puppeteer": "^21.1.1",
+    "exceljs": "^4.3.0",
+    "winston": "^3.11.0",
+    "chart.js": "^3.9.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "tailwindcss": "^3.3.4",
+    "postcss": "^8.4.30",
+    "autoprefixer": "^10.4.15"
+  }
+}
